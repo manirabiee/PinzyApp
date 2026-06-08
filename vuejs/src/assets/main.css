@@ -2,33 +2,140 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  font-family: 'Poppins', sans-serif;
+/* Global Vazirmatn Font for Persian UI */
+html[dir="rtl"] {
+  font-family: 'Vazirmatn', 'Poppins', sans-serif;
 }
 
+body {
+  font-family: 'Vazirmatn', 'Poppins', sans-serif;
+}
 
+/* RTL Support - Logical Properties */
+html[dir="rtl"] body {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="rtl"] input,
+html[dir="rtl"] textarea,
+html[dir="rtl"] select {
+  text-align: right;
+  direction: rtl;
+}
+
+html[dir="rtl"] .text-left {
+  text-align: right;
+}
+
+html[dir="rtl"] .text-right {
+  text-align: left;
+}
+
+/* Inline direction properties */
+html[dir="rtl"] .ml-20 {
+  margin-left: 0;
+  margin-right: 5rem;
+}
+
+html[dir="rtl"] .mr-20 {
+  margin-right: 0;
+  margin-left: 5rem;
+}
+
+html[dir="rtl"] .pl-20 {
+  padding-left: 0;
+  padding-right: 5rem;
+}
+
+html[dir="rtl"] .pr-20 {
+  padding-right: 0;
+  padding-left: 5rem;
+}
+
+html[dir="rtl"] .left-20 {
+  left: auto;
+  right: 5rem;
+}
+
+html[dir="rtl"] .right-20 {
+  right: auto;
+  left: 5rem;
+}
+
+/* Selection styling */
 ::selection {
   background-color: #FF0000;
-  /* Цвет фона выделения (красный) */
   color: white;
-  /* Цвет текста выделения */
 }
 
-/* Для браузера Firefox */
 ::-moz-selection {
   background-color: #FF0000;
-  /* Цвет фона выделения (красный) */
   color: white;
-  /* Цвет текста выделения */
 }
 
-
+/* Toast notification styling */
 .Vue-Toastification__toast--default.my-custom-toast-class {
   background-color: transparent !important;
   border: none !important;
   box-shadow: none !important;
   width: 400px !important;
-  /* Устанавливаем ширину */
   height: 100px !important;
-  /* Устанавливаем высоту */
+}
+
+/* Placeholder SVG Watermark Styling */
+.watermark-placeholder {
+  position: relative;
+  background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.watermark-placeholder::after {
+  content: '';
+  position: absolute;
+  width: 60%;
+  height: 60%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='80' fill='none' stroke='%23999' stroke-width='2' opacity='0.2'/%3E%3Cpath d='M 100 50 L 150 120 L 120 120 L 120 150 L 80 150 L 80 120 L 50 120 Z' fill='%23999' opacity='0.2'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+/* Image Placeholder with Watermark */
+.image-placeholder {
+  position: relative;
+  background: #f0f0f0;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-placeholder::after {
+  content: '';
+  position: absolute;
+  width: 40%;
+  height: 40%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='80' fill='none' stroke='%23999' stroke-width='2' opacity='0.1'/%3E%3Cpath d='M 100 50 L 150 120 L 120 120 L 120 150 L 80 150 L 80 120 L 50 120 Z' fill='%23999' opacity='0.1'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0.1;
+  pointer-events: none;
+  bottom: 10px;
+  right: 10px;
+}
+
+/* Poppins fallback for non-RTL text */
+@supports (font-family: 'Poppins') {
+  .font-poppins {
+    font-family: 'Poppins', sans-serif;
+  }
 }
